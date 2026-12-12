@@ -1,0 +1,30 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/latent-moe/*"
+  to = "/.netlify/functions/latent-moe/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/gemini/proxy/*"
+  to = "/.netlify/functions/gemini-proxy/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/generate-cloudinary-signature"
+  to = "/.netlify/functions/generate-cloudinary-signature"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
